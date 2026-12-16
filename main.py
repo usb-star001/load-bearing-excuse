@@ -19,6 +19,11 @@ LINE = (
 
 
 def main() -> None:
+    # The sealed scorer gates the entry at 1-200 characters of UTF-8
+    # text, not only white space. Fail loudly here rather than ship
+    # a line the gate would refuse silently.
+    if not 1 <= len(LINE) <= 200 or not LINE.strip():
+        raise ValueError(f"line outside the 1-200 character gate: {len(LINE)}")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
